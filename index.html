@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyay-Setu AI Legal Assistant</title>
+    <style>
+        /* Design System Variables */
+        :root {
+            /* Nyay-Setu Brand Colors */
+            --primary-navy: #1e3a8a;
+            --primary-gold: #f59e0b;
+            --accent-orange: #ea580c;
+            --success-green: #16a34a;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            
+            /* Typography */
+            --font-size-xs: 12px;
+            --font-size-sm: 14px;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 20px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 30px;
+            
+            /* Spacing */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        .app-container {
+            max-width: 428px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            min-height: 100vh;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        
+        /* Header Styles */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-navy), #1d4ed8);
+            color: white;
+            padding: var(--space-4) var(--space-4) var(--space-6);
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+        }
+        
+        .logo {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+        
+        .scales-icon {
+            font-size: var(--font-size-xl);
+        }
+        
+        .tagline {
+            font-size: var(--font-size-sm);
+            opacity: 0.9;
+            margin-bottom: var(--space-4);
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-item {
+            text-align: center;
+            font-size: var(--font-size-xs);
+        }
+        
+        .stat-number {
+            font-weight: 700;
+            font-size: var(--font-size-sm);
+            color: var(--primary-gold);
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-light);
+            overflow-x: auto;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: var(--space-3) var(--space-2);
+            text-align: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: 80px;
+        }
+        
+        .nav-tab.active {
+            color: var(--primary-navy);
+            border-bottom: 2px solid var(--primary-gold);
+            background: rgba(245, 158, 11, 0.05);
+        }
+        
+        .nav-tab:hover {
+            background: var(--bg-light);
+        }
+        
+        /* Content Area */
+        .content {
+            padding: var(--space-4);
+            min-height: calc(100vh - 200px);
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* Dashboard */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-gold);
+        }
+        
+        .feature-icon {
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-2);
+            color: var(--primary-navy);
+        }
+        
+        .feature-title {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+        
+        .feature-desc {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+        
+        /* Schema Section */
+        .schema-container {
+            text-align: center;
+            margin-bottom: var(--space-6);
+        }
+        
+        .schema-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin: var(--space-4) 0;
+        }
+        
+        .mobile-interface-preview {
+            max-width: 250px;
+            height: auto;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            margin: var(--space-4) auto;
+            display: block;
+        }
+        
+        /* Chat Interface */
+        .chat-container {
+            height: 400px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: var(--space-4);
+            overflow-y: auto;
+        }
+        
+        .message {
+            margin-bottom: var(--space-4);
+            display: flex;
+            gap: var(--space-2);
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-bubble {
+            max-width: 80%;
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-sm);
+        }
+        
+        .message.user .message-bubble {
+            background: var(--primary-navy);
+            color: white;
+            border-bottom-right-radius: var(--radius-sm);
+        }
+        
+        .message.bot .message-bubble {
+            background: var(--bg-light);
+            color: var(--text-primary);
+            border-bottom-left-radius: var(--radius-sm);
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: var(--space-3);
+            border-top: 1px solid var(--border-light);
+            gap: var(--space-2);
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: var(--space-3);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-sm);
+        }
+        
+        .send-btn {
+            background: var(--primary-navy);
+            color: white;
+            border: none;
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+        }
+        
+        /* Upload Interface */
+        .upload-area {
+            border: 2px dashed var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: var(--space-4);
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-navy);
+            background: var(--bg-light);
+        }
+        
+        .upload-area.dragover {
+            border-color: var(--primary-gold);
+            background: rgba(245, 158, 11, 0.1);
+        }
+        
+        .upload-icon {
+            font-size: var(--font-size-3xl);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-3);
+        }
+        
+        .upload-text {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .file-formats {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+        
+        .upload-progress {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-top: var(--space-4);
+            display: none;
+        }
+        
+        .progress-bar {
+            background: #e5e7eb;
+            border-radius: var(--radius-sm);
+            height: 8px;
+            margin: var(--space-2) 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: var(--success-green);
+            height: 100%;
+            border-radius: var(--radius-sm);
+            transition: width 0.3s ease;
+        }
+        
+        /* Case Cards */
+        .case-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-4);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-3);
+        }
+        
+        .case-id {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .case-title {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .case-status {
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: 500;
+        }
+        
+        .status-progress {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-orange);
+        }
+        
+        .status-complete {
+            background: rgba(22, 163, 74, 0.1);
+            color: var(--success-green);
+        }
+        
+        .case-details {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-3);
+        }
+        
+        .case-progress {
+            background: #e5e7eb;
+            border-radius: var(--radius-sm);
+            height: 6px;
+            margin-bottom: var(--space-2);
+        }
+        
+        .case-progress-fill {
+            background: var(--primary-navy);
+            height: 100%;
+            border-radius: var(--radius-sm);
+            transition: width 0.3s ease;
+        }
+        
+        /* Court Finder */
+        .court-list {
+            margin-top: var(--space-4);
+        }
+        
+        .court-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .court-info h4 {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+        
+        .court-address {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .court-distance {
+            font-size: var(--font-size-xs);
+            color: var(--primary-navy);
+            font-weight: 600;
+        }
+        
+        .court-type {
+            background: var(--bg-light);
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+        
+        /* Blockchain Features */
+        .blockchain-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3);
+        }
+        
+        .blockchain-feature {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .blockchain-icon {
+            font-size: var(--font-size-xl);
+            width: 40px;
+            text-align: center;
+        }
+        
+        .blockchain-content h4 {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+        
+        .blockchain-desc {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+        }
+        
+        /* Language Toggle */
+        .language-toggle {
+            display: flex;
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-1);
+            margin-bottom: var(--space-6);
+        }
+        
+        .lang-btn {
+            flex: 1;
+            padding: var(--space-2) var(--space-3);
+            background: none;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn.active {
+            background: var(--primary-navy);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (min-width: 768px) {
+            .app-container {
+                max-width: 768px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .blockchain-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section.active {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .notification {
+            background: var(--success-green);
+            color: white;
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-4);
+            font-size: var(--font-size-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3);
+            margin-top: var(--space-6);
+        }
+        
+        .action-btn {
+            background: var(--primary-navy);
+            color: white;
+            border: none;
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .action-btn.secondary {
+            background: var(--bg-light);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <span class="scales-icon">⚖️</span>
+                <div class="logo">न्याय-सेतु</div>
+                <span class="scales-icon">🏛️</span>
+            </div>
+            <div class="tagline">AI-Powered Legal Assistant for Digital India</div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-number">2,50,000+</div>
+                    <div>Cases</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">96.8%</div>
+                    <div>Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div>Courts</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">22</div>
+                    <div>Languages</div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('dashboard')">🏠 Home</button>
+            <button class="nav-tab" onclick="showSection('schema')">📊 Schema</button>
+            <button class="nav-tab" onclick="showSection('chat')">💬 AI Chat</button>
+            <button class="nav-tab" onclick="showSection('upload')">📁 Evidence</button>
+            <button class="nav-tab" onclick="showSection('cases')">📋 Cases</button>
+            <button class="nav-tab" onclick="showSection('courts')">🏛️ Courts</button>
+            <button class="nav-tab" onclick="showSection('blockchain')">🔗 Security</button>
+        </nav>
+        
+        <!-- Content -->
+        <main class="content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="language-toggle">
+                    <button class="lang-btn active" onclick="toggleLanguage('english')">English</button>
+                    <button class="lang-btn" onclick="toggleLanguage('hindi')">हिन्दी</button>
+                </div>
+                
+                <div class="notification">
+                    <span>✅</span>
+                    <span>System Status: All services operational</span>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card" onclick="showSection('chat')">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-title">AI Legal Assistant</div>
+                        <div class="feature-desc">Get instant legal guidance</div>
+                    </div>
+                    
+                    <div class="feature-card" onclick="showSection('upload')">
+                        <div class="feature-icon">📑</div>
+                        <div class="feature-title">Evidence Upload</div>
+                        <div class="feature-desc">Secure document submission</div>
+                    </div>
+                    
+                    <div class="feature-card" onclick="showSection('cases')">
+                        <div class="feature-icon">⚖️</div>
+                        <div class="feature-title">Case Tracking</div>
+                        <div class="feature-desc">Monitor case progress</div>
+                    </div>
+                    
+                    <div class="feature-card" onclick="showSection('courts')">
+                        <div class="feature-icon">🗺️</div>
+                        <div class="feature-title">Court Locator</div>
+                        <div class="feature-desc">Find nearby courts</div>
+                    </div>
+                    
+                    <div class="feature-card" onclick="showSection('blockchain')">
+                        <div class="feature-icon">🔐</div>
+                        <div class="feature-title">Blockchain Security</div>
+                        <div class="feature-desc">Document verification</div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-title">Multi-Language</div>
+                        <div class="feature-desc">22 Indian languages</div>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="startNewCase()">🆕 New Case</button>
+                    <button class="action-btn secondary" onclick="showSection('chat')">❓ Ask Legal Question</button>
+                </div>
+            </section>
+            
+            <!-- Schema Section -->
+            <section id="schema" class="section">
+                <div class="schema-container">
+                    <h2>Nyay-Setu System Architecture</h2>
+                    <p style="color: var(--text-secondary); margin: var(--space-4) 0;">Comprehensive technical schema showing the complete AI-powered legal assistance infrastructure</p>
+                    
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/25840f62d579dd9b18b569c5396fc126/0cd79cd4-acef-4870-b0cd-ab1dd1f8c502/7c722127.png" alt="Nyay-Setu Technical Schema" class="schema-image">
+                    
+                    <h3 style="margin: var(--space-6) 0 var(--space-4);">Mobile Interface Design</h3>
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/903def0b-dc62-48af-9fd1-aceb55c7368e.png" alt="Mobile App Interface" class="mobile-interface-preview">
+                    
+                    <div style="text-align: left; margin-top: var(--space-6);">
+                        <h4>Key Architecture Components:</h4>
+                        <ul style="color: var(--text-secondary); font-size: var(--font-size-sm); margin: var(--space-3) 0; padding-left: var(--space-4);">
+                            <li>AI/ML Layer with NLP processing for multilingual support</li>
+                            <li>Blockchain integration for evidence authentication</li>
+                            <li>e-Courts API integration for real-time case updates</li>
+                            <li>Secure document management with tamper detection</li>
+                            <li>Microservices architecture for scalability</li>
+                            <li>CSC integration for rural accessibility</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- AI Chat Section -->
+            <section id="chat" class="section">
+                <h3>AI Legal Assistant</h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">Ask legal questions in English or Hindi</p>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            <div class="message-bubble">
+                                नमस्कार! मैं न्याय-सेतु AI असिस्टेंट हूं। मैं आपकी कानूनी सहायता कर सकता हूं। कृपया अपना प्रश्न पूछें।
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Type your legal question..." onkeypress="handleChatEnter(event)">
+                        <button class="send-btn" onclick="sendMessage()">📤</button>
+                    </div>
+                </div>
+                
+                <div style="margin-top: var(--space-4);">
+                    <h4>Quick Questions:</h4>
+                    <div class="quick-actions" style="margin-top: var(--space-3);">
+                        <button class="action-btn secondary" onclick="askPredefinedQuestion('penalty-forgery')">Document Forgery Penalty</button>
+                        <button class="action-btn secondary" onclick="askPredefinedQuestion('rti-filing')">How to File RTI</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Evidence Upload Section -->
+            <section id="upload" class="section">
+                <h3>Evidence Upload &amp; Authentication</h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">Securely upload and verify legal documents</p>
+                
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">Click to upload or drag files here</div>
+                    <div class="file-formats">Supports: PDF, JPG, PNG, DOC, MP4, MP3 (Max: 50MB)</div>
+                    <input type="file" id="fileInput" style="display: none;" onchange="handleFileSelect(event)" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.mp4,.mp3,.wav,.avi">
+                </div>
+                
+                <div class="upload-progress" id="uploadProgress">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
+                        <span id="fileName">document.pdf</span>
+                        <span id="fileSize">2.3 MB</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: var(--space-2);">🔐 Blockchain authentication in progress...</div>
+                </div>
+                
+                <div style="margin-top: var(--space-6);">
+                    <h4>Evidence Types Supported:</h4>
+                    <div class="blockchain-grid" style="margin-top: var(--space-3);">
+                        <div class="blockchain-feature">
+                            <div class="blockchain-icon">📄</div>
+                            <div class="blockchain-content">
+                                <h4>Documents</h4>
+                                <div class="blockchain-desc">PDF, Images, Word files with digital signatures</div>
+                            </div>
+                        </div>
+                        
+                        <div class="blockchain-feature">
+                            <div class="blockchain-icon">🎥</div>
+                            <div class="blockchain-content">
+                                <h4>Audio/Video</h4>
+                                <div class="blockchain-desc">MP4, MP3, AVI with metadata verification</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Cases Section -->
+            <section id="cases" class="section">
+                <h3>Case Status Tracking</h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">Monitor your legal cases in real-time</p>
+                
+                <div class="case-card">
+                    <div class="case-header">
+                        <div>
+                            <div class="case-id">CC/2024/001234</div>
+                            <div class="case-title">Civil Suit for Recovery</div>
+                        </div>
+                        <div class="case-status status-progress">In Progress</div>
+                    </div>
+                    
+                    <div class="case-details">
+                        📍 District Court, Mumbai<br>
+                        📅 Next Hearing: Nov 15, 2024
+                    </div>
+                    
+                    <div class="case-progress">
+                        <div class="case-progress-fill" style="width: 65%;"></div>
+                    </div>
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary);">Evidence Verification: 65% Complete</div>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-header">
+                        <div>
+                            <div class="case-id">CRL/2024/005678</div>
+                            <div class="case-title">Document Forgery Case</div>
+                        </div>
+                        <div class="case-status status-complete">Authenticated</div>
+                    </div>
+                    
+                    <div class="case-details">
+                        📍 Sessions Court, Delhi<br>
+                        📅 Next Hearing: Nov 20, 2024
+                    </div>
+                    
+                    <div class="case-progress">
+                        <div class="case-progress-fill" style="width: 80%;"></div>
+                    </div>
+                    <div style="font-size: var(--font-size-xs); color: var(--success-green);">✅ Blockchain Authentication Complete</div>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-header">
+                        <div>
+                            <div class="case-id">FAM/2024/009876</div>
+                            <div class="case-title">Matrimonial Dispute</div>
+                        </div>
+                        <div class="case-status status-progress">Final Stage</div>
+                    </div>
+                    
+                    <div class="case-details">
+                        📍 Family Court, Pune<br>
+                        📅 Next Hearing: Nov 25, 2024
+                    </div>
+                    
+                    <div class="case-progress">
+                        <div class="case-progress-fill" style="width: 90%;"></div>
+                    </div>
+                    <div style="font-size: var(--font-size-xs); color: var(--text-secondary);">Awaiting Final Arguments: 90% Complete</div>
+                </div>
+            </section>
+            
+            <!-- Courts Section -->
+            <section id="courts" class="section">
+                <h3>Court &amp; CSC Locator</h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">Find nearby courts and e-Governance centers</p>
+                
+                <div class="court-list">
+                    <div class="court-item">
+                        <div class="court-info">
+                            <h4>Delhi High Court</h4>
+                            <div class="court-address">Sher Shah Road, New Delhi</div>
+                            <div class="court-distance">📍 2.3 km away</div>
+                        </div>
+                        <div class="court-type">High Court</div>
+                    </div>
+                    
+                    <div class="court-item">
+                        <div class="court-info">
+                            <h4>Tis Hazari Courts Complex</h4>
+                            <div class="court-address">Tis Hazari, Delhi</div>
+                            <div class="court-distance">📍 5.1 km away</div>
+                        </div>
+                        <div class="court-type">District Court</div>
+                    </div>
+                    
+                    <div class="court-item">
+                        <div class="court-info">
+                            <h4>CSC e-Governance Center</h4>
+                            <div class="court-address">Connaught Place, Delhi</div>
+                            <div class="court-distance">📍 1.8 km away</div>
+                        </div>
+                        <div class="court-type" style="background: var(--primary-gold); color: white;">CSC Center</div>
+                    </div>
+                </div>
+                
+                <div class="quick-actions" style="margin-top: var(--space-6);">
+                    <button class="action-btn" onclick="showDirections()">🗺️ Get Directions</button>
+                    <button class="action-btn secondary" onclick="bookAppointment()">📅 Book Appointment</button>
+                </div>
+            </section>
+            
+            <!-- Blockchain Section -->
+            <section id="blockchain" class="section">
+                <h3>Blockchain Security Features</h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">Advanced security through distributed ledger technology</p>
+                
+                <div class="blockchain-grid">
+                    <div class="blockchain-feature">
+                        <div class="blockchain-icon">⏰</div>
+                        <div class="blockchain-content">
+                            <h4>Immutable Timestamps</h4>
+                            <div class="blockchain-desc">Every document gets a permanent timestamp using blockchain technology</div>
+                        </div>
+                    </div>
+                    
+                    <div class="blockchain-feature">
+                        <div class="blockchain-icon">🔗</div>
+                        <div class="blockchain-content">
+                            <h4>Chain of Custody</h4>
+                            <div class="blockchain-desc">Complete tracking of evidence handling from submission to judgment</div>
+                        </div>
+                    </div>
+                    
+                    <div class="blockchain-feature">
+                        <div class="blockchain-icon">🔍</div>
+                        <div class="blockchain-content">
+                            <h4>Forgery Detection</h4>
+                            <div class="blockchain-desc">AI-powered analysis detects document tampering with 95%+ accuracy</div>
+                        </div>
+                    </div>
+                    
+                    <div class="blockchain-feature">
+                        <div class="blockchain-icon">📜</div>
+                        <div class="blockchain-content">
+                            <h4>Digital Certificates</h4>
+                            <div class="blockchain-desc">Blockchain-verified certificates for all authenticated documents</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: var(--bg-light); padding: var(--space-4); border-radius: var(--radius-lg); margin-top: var(--space-6);">
+                    <h4>🛡️ Security Stats</h4>
+                    <div style="margin-top: var(--space-3);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                            <span>Detection Accuracy</span>
+                            <span style="font-weight: 600; color: var(--success-green);">96.8%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+                            <span>Documents Verified</span>
+                            <span style="font-weight: 600; color: var(--primary-navy);">2,50,000+</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Fraud Cases Prevented</span>
+                            <span style="font-weight: 600; color: var(--accent-orange);">15,000+</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script>
+        // Global state management
+        let currentLanguage = 'english';
+        let currentSection = 'dashboard';
+        
+        // Legal Q&A Data
+        const legalQueries = {
+            'penalty-forgery': {
+                question: "What is the penalty for document forgery under Indian law?",
+                answer: "Under IPC Section 464-468, document forgery can result in imprisonment up to 7 years and fine. The Bharatiya Nyaya Sanhita (BNS) has similar provisions. The severity depends on the nature of the forged document and intent."
+            },
+            'rti-filing': {
+                question: "How to file an RTI application?",
+                answer: "RTI applications can be filed online through rtionline.gov.in or submitted physically to the PIO. Fee is ₹10 for central government departments. Applications must be in Hindi or English with clear information requested."
+            },
+            'case-status-hindi': {
+                question: "क्या मैं ऑनलाइन केस की स्थिति जांच सकता हूं?",
+                answer: "हां, आप e-Courts पोर्टल या NJDG के माध्यम से अपने केस की स्थिति ऑनलाइन चेक कर सकते हैं। केस नंबर या पार्टी का नाम डालकर स्थिति देख सकते हैं।"
+            }
+        };
+        
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            currentSection = sectionId;
+        }
+        
+        // Language toggle
+        function toggleLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show language change notification
+            showNotification(lang === 'english' ? 'Language changed to English' : 'भाषा हिन्दी में बदल दी गई');
+        }
+        
+        // Chat functionality
+        function handleChatEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage(message, 'user');
+            
+            // Clear input
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'bot');
+            }, 1000);
+        }
+        
+        function addChatMessage(message, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-bubble">${message}</div>`;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function generateAIResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            if (message.includes('forgery') || message.includes('document')) {
+                return legalQueries['penalty-forgery'].answer;
+            } else if (message.includes('rti') || message.includes('information')) {
+                return legalQueries['rti-filing'].answer;
+            } else if (message.includes('केस') || message.includes('स्थिति')) {
+                return legalQueries['case-status-hindi'].answer;
+            } else if (message.includes('help') || message.includes('सहायता')) {
+                return "मैं आपकी कानूनी सहायता कर सकता हूं। आप मुझसे भारतीय कानून, RTI, केस स्थिति, दस्तावेज़ सत्यापन आदि के बारे में पूछ सकते हैं।";
+            } else {
+                return "मुझे इस विषय की जानकारी नहीं है। कृपया अपने नज़दीकी कानूनी सलाहकार से संपर्क करें या हमारे Court Locator का उपयोग करें।";
+            }
+        }
+        
+        function askPredefinedQuestion(queryType) {
+            const query = legalQueries[queryType];
+            if (query) {
+                addChatMessage(query.question, 'user');
+                setTimeout(() => {
+                    addChatMessage(query.answer, 'bot');
+                }, 500);
+            }
+        }
+        
+        // File upload functionality
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            if (files.length > 0) {
+                simulateFileUpload(files[0]);
+            }
+        }
+        
+        function handleDrop(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const files = event.dataTransfer.files;
+            if (files.length > 0) {
+                simulateFileUpload(files[0]);
+            }
+            
+            event.target.classList.remove('dragover');
+        }
+        
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.target.classList.add('dragover');
+        }
+        
+        function handleDragLeave(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.target.classList.remove('dragover');
+        }
+        
+        function simulateFileUpload(file) {
+            const progressContainer = document.getElementById('uploadProgress');
+            const fileName = document.getElementById('fileName');
+            const fileSize = document.getElementById('fileSize');
+            const progressFill = document.getElementById('progressFill');
+            
+            // Show upload progress
+            progressContainer.style.display = 'block';
+            fileName.textContent = file.name;
+            fileSize.textContent = (file.size / (1024 * 1024)).toFixed(1) + ' MB';
+            
+            // Simulate upload progress
+            let progress = 0;
+            const uploadInterval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress > 100) progress = 100;
+                
+                progressFill.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(uploadInterval);
+                    
+                    // Show success message
+                    setTimeout(() => {
+                        showNotification('✅ File uploaded and blockchain authentication complete!');
+                    }, 1000);
+                }
+            }, 300);
+        }
+        
+        // Utility functions
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `<span>🔔</span><span>${message}</span>`;
+            
+            // Insert at top of content
+            const content = document.querySelector('.content');
+            content.insertBefore(notification, content.firstChild);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        function startNewCase() {
+            showNotification('🆕 New case registration process started. Redirecting to case filing portal...');
+            setTimeout(() => {
+                showSection('upload');
+            }, 1500);
+        }
+        
+        function showDirections() {
+            showNotification('🗺️ Opening directions in your default map application...');
+        }
+        
+        function bookAppointment() {
+            showNotification('📅 Appointment booking feature will be available soon.');
+        }
+        
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add welcome message to chat
+            setTimeout(() => {
+                addChatMessage('Welcome to Nyay-Setu! I can help you with legal queries, case information, and court procedures. How may I assist you today?', 'bot');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
